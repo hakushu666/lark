@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lark OAuth Helper</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f7f2;
+        --panel: #fffdf7;
+        --text: #1f2937;
+        --muted: #667085;
+        --accent: #0f766e;
+        --border: #d7d9ce;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background: radial-gradient(circle at top, rgba(15, 118, 110, 0.12), transparent 35%), var(--bg);
+        color: var(--text);
+      }
+      main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 14px 40px rgba(17, 24, 39, 0.08);
+      }
+      h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; }
+      p { margin: 0 0 14px; font-size: 1.05rem; line-height: 1.65; }
+      .muted { color: var(--muted); }
+      code, pre { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      pre {
+        overflow-x: auto;
+        padding: 14px;
+        border-radius: 12px;
+        background: #f2f4ec;
+        border: 1px solid var(--border);
+      }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>Lark OAuth Helper</h1>
+        <p>This GitHub Pages site is used as the OAuth callback page for Lark International.</p>
+        <p class="muted">
+          After authorization, Lark redirects back to
+          <code>lark-callback.html</code> with a temporary <code>code</code> in the URL.
+        </p>
+        <pre>Callback URL:
+https://hakushu666.github.io/lark/lark-callback.html</pre>
+        <p>
+          Open the callback page after deployment:
+          <a href="./lark-callback.html">lark-callback.html</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lark OAuth Callback</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f7fb;
+        --panel: #ffffff;
+        --text: #182230;
+        --muted: #5f6c7b;
+        --accent: #14532d;
+        --warn: #8a2d2d;
+        --border: #d6dde8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, rgba(20, 83, 45, 0.08), transparent 40%), var(--bg);
+        color: var(--text);
+      }
+      main { max-width: 860px; margin: 0 auto; padding: 32px 20px 56px; }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 16px 48px rgba(15, 23, 42, 0.08);
+      }
+      h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 5vw, 2.8rem); }
+      p { margin: 0 0 12px; line-height: 1.6; }
+      .muted { color: var(--muted); }
+      .status {
+        margin: 18px 0;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: #eef7f0;
+        border: 1px solid #cae4d0;
+      }
+      .status.error {
+        background: #fff2f2;
+        border-color: #f0c9c9;
+        color: var(--warn);
+      }
+      dl { margin: 22px 0 0; }
+      dt { font-weight: 700; margin: 16px 0 6px; }
+      dd { margin: 0; }
+      code, pre { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      pre {
+        overflow-x: auto;
+        padding: 14px;
+        border-radius: 12px;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      button {
+        margin-top: 12px;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 14px;
+        background: var(--accent);
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:hover { opacity: 0.92; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="panel">
+        <h1>Lark OAuth Callback</h1>
+        <p class="muted">
+          If authorization succeeds, Lark redirects here with a temporary
+          <code>code</code>. Send that <code>code</code> back to OPENCLAW.
+        </p>
+        <div id="status" class="status">Reading callback parameters...</div>
+        <dl>
+          <dt>Code</dt>
+          <dd><pre id="code">(none)</pre></dd>
+          <dt>State</dt>
+          <dd><pre id="state">(none)</pre></dd>
+          <dt>Full URL</dt>
+          <dd><pre id="url"></pre></dd>
+        </dl>
+        <button id="copy" type="button">Copy Code</button>
+      </section>
+    </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const state = params.get("state");
+      const error = params.get("error") || params.get("message");
+
+      const statusEl = document.getElementById("status");
+      const codeEl = document.getElementById("code");
+      const stateEl = document.getElementById("state");
+      const urlEl = document.getElementById("url");
+      const copyButton = document.getElementById("copy");
+
+      urlEl.textContent = window.location.href;
+      codeEl.textContent = code || "(none)";
+      stateEl.textContent = state || "(none)";
+
+      if (code) {
+        statusEl.textContent = "Authorization succeeded. Copy the code below and send it back.";
+      } else if (error) {
+        statusEl.textContent = "Authorization returned an error: " + error;
+        statusEl.classList.add("error");
+      } else {
+        statusEl.textContent = "No code was found in the URL. Make sure this page is opened by the Lark OAuth redirect.";
+        statusEl.classList.add("error");
+      }
+
+      copyButton.addEventListener("click", async () => {
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code);
+          copyButton.textContent = "Copied";
+        } catch (err) {
+          copyButton.textContent = "Copy failed";
+        }
+      });
+    </script>
+  </body>
+</html>
